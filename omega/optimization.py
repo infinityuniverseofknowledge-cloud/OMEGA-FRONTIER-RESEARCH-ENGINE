@@ -91,6 +91,16 @@ def _reverse(route, i, j):
     return route[:i] + tuple(reversed(route[i:j + 1])) + route[j + 1:]
 
 
+def _reversal_cost(d, route, cost, i, j):
+    """Return the cost after reversing route[i:j+1] in a symmetric TSP tour.
+
+    Reversing an internal segment changes only its two boundary edges; all
+    edges inside the segment retain their cost because the matrix is symmetric.
+    """
+    a, b, c, e = route[i - 1], route[i], route[j], route[j + 1]
+    return cost + d[a][c] + d[b][e] - d[a][b] - d[c][e]
+
+
 def _setup(distances, seed, iterations):
     return (_validate_matrix(distances), random.Random(_validate_seed(seed)),
             _int(iterations, 'iterations', 1, MAX_ITERATIONS))
@@ -142,14 +152,14 @@ def tabu_search_cycle(distances, seed, iterations=200):
         for i in range(1, n - 1):
             for j in range(i + 1, n):
                 move = tuple(sorted((route[i], route[j])))
-                trial = _reverse(route, i, j)
-                trial_cost = _cost(d, trial)
+                trial_cost = _reversal_cost(d, route, cost, i, j)
                 if tabu.get(move, -1) < step or trial_cost < best_cost:
-                    candidates.append((trial_cost, move, trial))
+                    candidates.append((trial_cost, move, i, j))
         if not candidates:
             break
         lowest = min(item[0] for item in candidates)
-        cost, move, route = rng.choice([x for x in candidates if x[0] == lowest])
+        cost, move, i, j = rng.choice([x for x in candidates if x[0] == lowest])
+        route = _reverse(route, i, j)
         tabu[move] = step + 5
         if cost < best_cost:
             best, best_cost = route, cost
