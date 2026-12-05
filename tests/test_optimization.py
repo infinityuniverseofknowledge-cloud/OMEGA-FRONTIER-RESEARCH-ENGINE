@@ -9,7 +9,7 @@ from omega.mathcore import nearest_neighbor_2opt_cycle
 from omega.optimization import (
     MAX_ITERATIONS, MAX_SEED, MAX_WEIGHT, benchmark, genetic_cycle,
     nearest_neighbor_cycle, random_matrix, route_cost, simulated_annealing_cycle,
-    tabu_search_cycle,
+    tabu_search_cycle, _cost, _reversal_cost, _reverse,
 )
 
 SOLVERS = (simulated_annealing_cycle, tabu_search_cycle, genetic_cycle)
@@ -51,6 +51,27 @@ class OptimizationTests(unittest.TestCase):
         nn, opt = result['records'][1:3]
         self.assertLessEqual(opt['cost'], nn['cost'])
         self.assertEqual((opt['route'], opt['cost']), nearest_neighbor_2opt_cycle(d))
+
+    def test_symmetric_reversal_delta_matches_full_route_cost(self):
+        # Check every legal 2-opt segment against full recomputation, including
+        # zero-weight and non-metric symmetric instances.
+        for n in range(3, 10):
+            for seed in (0, 7):
+                d = random_matrix(n, seed, max_weight=50)
+                rng = random.Random(seed + n)
+                for _ in range(8):
+                    tail = list(range(1, n))
+                    rng.shuffle(tail)
+                    route = (0, *tail, 0)
+                    cost = _cost(d, route)
+                    for i in range(1, n - 1):
+                        for j in range(i + 1, n):
+                            reversed_route = _reverse(route, i, j)
+                            self.assertEqual(
+                                _reversal_cost(d, route, cost, i, j),
+                                route_cost(d, reversed_route),
+                                (n, seed, route, i, j),
+                            )
 
     def test_seeded_improvement_and_determinism(self):
         # Compare each heuristic to its own reproducible initial population.
