@@ -46,12 +46,12 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   [[ "$line" == *Verified* ]] || continue
   # Lean's macro body is exactly:
   # Verified {name}: only propext, Classical.choice, and Quot.sound are permitted.
-  # Lean's logger prefixes it with "info: "; source location prefixes are permitted.
-  if [[ ! "$line" =~ (^|[[:space:]])info:[[:space:]]Verified[[:space:]]([A-Za-z_][A-Za-z0-9_.]*):[[:space:]]only\ propext,\ Classical\.choice,\ and\ Quot\.sound\ are\ permitted\.$ ]]; then
+  # Lean may emit a bare line or prefix it with 'info:' and source location.
+  if [[ ! "$line" =~ (^|[[:space:]])(info:[[:space:]])?Verified[[:space:]]([A-Za-z_][A-Za-z0-9_.]*):[[:space:]]only\ propext,\ Classical\.choice,\ and\ Quot\.sound\ are\ permitted\.$ ]]; then
     echo "FAIL: malformed or unexpected Verified output: $line"
     exit 1
   fi
-  name="${BASH_REMATCH[2]}"
+  name="${BASH_REMATCH[3]}"
   found=0
   for expected_name in "${expected[@]}"; do
     if [[ "$name" == "$expected_name" ]]; then found=1; break; fi
