@@ -1,30 +1,16 @@
 {
-  "version": "3",
-  "purpose": "unified procedural chatbot interface, retrieval, deterministic tools, optional explicit online research",
-  "html_sha256": "858bae49fefb42102859e2cb7fdd77c59a132a3df2686e83a1b403834b9c1283",
-  "html_bytes": 2038768,
-  "datasets": {
-    "bible_verses": 31100,
+  "release": "V4",
+  "title": "OMEGA Local Conversational Core",
+  "version": "4",
+  "html_bytes": 2041270,
+  "html_sha256": "e80441e68440f4c1d02a4c83ac65d407b37e5efd85ab7e748602c7e0f2cb880e",
+  "data": {
+    "verses": 31100,
     "books": 66,
-    "synthetic_stories": 880,
+    "stories": 880,
     "phrases": 64
   },
-  "architecture": "procedural orchestration of distinct components, not model-weight fusion",
-  "web_apis": "opt-in checkbox; no network at load or regular local prompt",
-  "neural_models": "prior local payloads retained, optional isolated continuers; no download/retrain/fusion",
-  "verification": {
-    "js_parse": "passed, older ES parser with optional chaining substitutions",
-    "embedded_data": "decompressed/parsed",
-    "zip": "to be verified after archive creation",
-    "browser_e2e": "not run"
-  },
-  "known_limits": [
-    "Number arithmetic is not exact rational arithmetic.",
-    "Lexical association is not semantic entailment.",
-    "Browser and API CORS/runtime behavior not E2E validated.",
-    "NEXO/TinyStories do not provide reliable instruction-following."
-  ],
-  "original_archives": [
+  "source_archives": [
     "OMEGA_BIBLE_WIKI_LAB_V3.zip",
     "OMEGA_FUSION_LAB.zip",
     "OMEGA_MICROSTORY_LAB_OFFLINE.zip",
@@ -33,11 +19,16 @@
     "OMEGA_NATIVE_NEXO_MIN_V2_EXPERIMENT.zip",
     "OMEGA_STORY_SQL_LAB.zip"
   ],
-  "conversation_core": "rule-based Portuguese intents, not an LLM",
-  "behavior_fixes": [
-    "Direct response to common social/identity/help prompts.",
-    "No lexical search or web dispatch on smalltalk.",
-    "No evidence fallback says source coverage is insufficient without fake synthesis."
-  ],
-  "browser_e2e": "not run"
+  "models_downloaded": false,
+  "trained": false,
+  "weights_merged": false,
+  "conversation_core": "rule-based local conversational system, not an LLM",
+  "web_calls": "explicit opt-in only; no load-time calls",
+  "browser_e2e": "not run",
+  "validation": {
+    "js_parse": "passed; older parser compatibility substitutions for optional chaining",
+    "datasets": "gzip/base64 decompressed and JSON parsed",
+    "no_external_script_src": true,
+    "session_storage_context": "present, clear action removes entries"
+  }
 }
