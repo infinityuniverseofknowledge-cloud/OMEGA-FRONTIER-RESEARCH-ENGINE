@@ -1,7 +1,7 @@
-# V8 test report
+# V9 evidence workflow test report
 
-- JavaScript syntax parsed; corpus compressed payloads decoded and JSON parsed (31,100 / 880 / 64).
-- Nine local synthetic checks passed: configured-context stride; document holdout; nonzero neural weight update; UTF-8 encode/decode input; weight round-trip; greeting route; 17*6 = 102; fiction route tagged creative; unsupported question yields no-evidence; follow-up test uses most recent response. (9 checks total; some are route assertions.)
-- Repeated two-epoch synthetic neural fixture still reduces held-out loss 5.557 → 2.899 → 2.742. No natural-language competence evidence.
-- A retrieval edge case motivated coverage scoring and limiting Bible search to explicit scripture queries; this is a heuristic, not semantic understanding.
-- No actual corpus training, browser UI/IndexedDB/export E2E, API request or general conversation benchmark was run. No weights trained or downloaded for this package.
+- Embedded HTML JavaScript parsed (78 statements after compatibility transformations for syntax-checker limitations); data payloads decode and parse (31,100 / 880 / 64).
+- Live API probes: Wikipedia MediaWiki API and OpenAlex responded to an external build client; OpenAlex `has_abstract:true` returns abstract-bearing work records. This does not prove browser CORS or actual in-app calls.
+- Deterministic mock-API integration exercised query planning, term scoring, title/extract matching, rejection of low-match results, sentence extraction and source-attributed synthesis. Exact API text is never treated as instructions.
+- Source ranking is lexical; it may miss paraphrases and is not a truth verifier. Cross-source shared terms are not agreement. No expert review or factual benchmark.
+- No real browser E2E, actual in-app API fetch, actual-corpus neural training, IndexedDB or HTML export test. No weights downloaded/trained for this version.
