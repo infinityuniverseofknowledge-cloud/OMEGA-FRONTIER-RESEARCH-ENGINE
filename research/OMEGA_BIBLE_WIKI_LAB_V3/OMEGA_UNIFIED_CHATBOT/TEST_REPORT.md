@@ -1,9 +1,9 @@
-# Test report — OMEGA Local Neural Language Model V5
+# V7 verification report
 
-- Single HTML contains optional trainer and configured local corpus; no network weights or model downloads.
-- Static syntax parse passed with an ES2017 parser after compatibility substitutions for optional chaining. 65 top-level statements.
-- Embedded datasets parse: 31,100 verses, 880 story records, 64 phrases.
-- Button wiring statically checked: train / stop / generate / export / reset; config controls; IndexedDB; user chat excluded by default.
-- ZIP integrity: `ZipFile.testzip() == None`; original seven experiment ZIPs retained with the legacy model pages.
-- Not verified in browser: gradient update correctness, falling validation loss, IndexedDB, training performance, generated language quality, exported self-contained HTML. No browser E2E available.
-- Architecture is a genuine small next-token MLP implementation, but not a general-purpose LLM. No claim of broad understanding.
+- JavaScript syntax parsed; embedded corpora decompressed and parsed (31,100 verses; 880 stories; 64 phrases).
+- Synthetic Node 22 runtime self-test passed configured context/holdout strides, actual weight updates, UTF-8 encoding and weight serialization/restore.
+- Synthetic fixture training, 2 epochs: held-out next-byte loss 5.557 initial → 2.899 → 2.742; saved best checkpoint was epoch 2. This is a toy synthetic fixture, not a real language-quality result. Actual embedded corpus training was not run.
+- Archive integrity was verified. Seven original experiment ZIPs remain inside package.
+- No trained weights shipped; no downloads/training during release assembly.
+- Browser UI, browser CPU training, IndexedDB persistence, stop button and HTML export are not E2E verified.
+- Model is a tiny byte-level MLP next-token predictor, not a general LLM or competent unrestricted chatbot.
