@@ -1,14 +1,9 @@
-# OMEGA local conversational core + ByteLM V8 (experimental)
+# OMEGA evidence-and-reasoning workflow V9 (experimental)
 
-This version improves the *deterministic conversation layer around the neural model* rather than claiming a breakthrough in its weights. In the same single-file app it adds:
+V9 strengthens the same HTML app's *auditable reasoning procedure*, not its small neural weights or any hidden “thoughts.” If the user explicitly checks the external research box, the system labels the request type, extracts focused terms, queries Wikipedia and OpenAlex in parallel, retrieves page abstracts/extracts (OpenAlex is restricted to records that report abstracts), ranks by term overlap, removes low-evidence/no-text results, and returns attributable matching sentences with URLs, retained/rejected counts, API errors and license limits. Cross-source claims are carefully limited to shared search words—not scientific agreement. The app exposes its plan and evidence, not chain-of-thought. API requests do not run until user opt-in.
 
-- explicit intent separation for simple math, fictional writing, Bible lookup, web research and local retrieval; short procedural fiction is labeled as fiction and carries the user's requested theme;
-- lexical retrieval that requires query-term coverage, penalizes partial matches, defaults to story/phrase corpora, and only consults Bible passages on an explicit Bible/verse request; matched excerpts are identified as textual matches rather than inferred answers;
-- no-evidence labeling for unsupported factual questions, greetings/context follow-ups, and restoration of the last eight chat turns/topic after refresh from the browser's own sessionStorage;
-- visible Top-K control for byte generation; without trained weights it cannot generate, and the byte MLP is still a short-context continuation model, not an instruction-following chatbot.
+This improves tool orchestration and evidence reporting; it does not turn the byte MLP into an instruction-following model. The neural component remains a short-context next-byte MLP, not a general LLM. Local retrieval is still lexical. The interface must not be sold or described as ChatGPT.
 
-The trainer remains a compact UTF-8 next-byte MLP: 256 byte values + 4 controls, context 8/16/32, embeddings 16/24/32, hidden units 32/64/96. Manual local training includes document-level holdout, a best observed validation checkpoint, stop-with-prior-weights, IndexedDB and standalone HTML export. Training is opt-in; user turns enter only if the checkbox is selected. No model was downloaded or trained in the released file.
+Corpus: 31,100 PORBLJ Bible verses, 880 synthetic stories, 64 phrases. Original experiment ZIPs and legacy model pages remain in the package. No model weights downloaded or trained for this version.
 
-The corpus remains 31,100 Bible verses, 880 synthetic stories and 64 phrases. Original project ZIPs and local older model pages are retained. External Wikipedia/OpenAlex calls stay explicit opt-in.
-
-Tests: script syntax, corpora decoding, and nine synthetic internal checks (variable context and document holdout, real weight updates, UTF-8, weight serialization, greeting, math, labeled fiction, abstention without source, short follow-up context). These tests establish selected code paths, not broad conversation skill. Browser E2E, actual-corpus neural training, IndexedDB and self-contained exported HTML have not been verified. The model is nowhere near a general competent ChatGPT.
+Static JS syntax and embedded-data decode passed. Live API endpoint probes confirmed the Wikipedia and OpenAlex schema/abstract path from the build client; a deterministic mock-API integration test verified scoring, quotes and synthesis structure. Browser CORS, real in-app fetch, UI, IndexedDB, model training and HTML export remain unverified. This is not a factual accuracy/scientific benchmark.
