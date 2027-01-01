@@ -1,7 +1,7 @@
 # OMEGA Local Unified Chat — one interface
 
 ## Open and run
-Open `index.html` in a recent desktop/mobile browser. All corpus records and three existing model experiments are inside this ZIP. The default chatbot now uses one procedural pipeline per message: lexical evidence retrieval across Bible/stories/phrases, weighted related-word associations drawn from matching results, transparent synthesis, calculator when the input is an arithmetic expression, and a procedural story when requested. The optional checkbox explicitly opts the current prompt into Wikipedia/OpenAlex queries; otherwise no network calls are made. The separate API panel also remains available. No network request is triggered by page load.
+Open `index.html` in a recent desktop/mobile browser. All corpus records and three existing model experiments are inside this ZIP. The chat first handles common greetings, thanks, farewells, identity/help and apologies conversationally. For other messages, it uses one procedural pipeline per message: lexical evidence retrieval across Bible/stories/phrases, weighted related-word associations drawn from matching results, transparent synthesis, calculator when the input is an arithmetic expression, and a procedural story when requested. The optional checkbox explicitly opts the current prompt into Wikipedia/OpenAlex queries; otherwise no network calls are made. The separate API panel also remains available. No network request is triggered by page load.
 
 If the browser blocks `DecompressionStream` for a file URL, use a local static file viewer/server that serves the same directory; that is not a model download. Browser/API behavior can also depend on CORS/network.
 
