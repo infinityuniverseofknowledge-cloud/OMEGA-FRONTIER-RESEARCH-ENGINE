@@ -1,9 +1,7 @@
-# V7 verification report
+# V8 test report
 
-- JavaScript syntax parsed; embedded corpora decompressed and parsed (31,100 verses; 880 stories; 64 phrases).
-- Synthetic Node 22 runtime self-test passed configured context/holdout strides, actual weight updates, UTF-8 encoding and weight serialization/restore.
-- Synthetic fixture training, 2 epochs: held-out next-byte loss 5.557 initial → 2.899 → 2.742; saved best checkpoint was epoch 2. This is a toy synthetic fixture, not a real language-quality result. Actual embedded corpus training was not run.
-- Archive integrity was verified. Seven original experiment ZIPs remain inside package.
-- No trained weights shipped; no downloads/training during release assembly.
-- Browser UI, browser CPU training, IndexedDB persistence, stop button and HTML export are not E2E verified.
-- Model is a tiny byte-level MLP next-token predictor, not a general LLM or competent unrestricted chatbot.
+- JavaScript syntax parsed; corpus compressed payloads decoded and JSON parsed (31,100 / 880 / 64).
+- Nine local synthetic checks passed: configured-context stride; document holdout; nonzero neural weight update; UTF-8 encode/decode input; weight round-trip; greeting route; 17*6 = 102; fiction route tagged creative; unsupported question yields no-evidence; follow-up test uses most recent response. (9 checks total; some are route assertions.)
+- Repeated two-epoch synthetic neural fixture still reduces held-out loss 5.557 → 2.899 → 2.742. No natural-language competence evidence.
+- A retrieval edge case motivated coverage scoring and limiting Bible search to explicit scripture queries; this is a heuristic, not semantic understanding.
+- No actual corpus training, browser UI/IndexedDB/export E2E, API request or general conversation benchmark was run. No weights trained or downloaded for this package.
