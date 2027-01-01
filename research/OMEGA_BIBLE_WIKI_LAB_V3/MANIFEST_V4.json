@@ -1,34 +1,37 @@
 {
-  "title": "OMEGA V4 procedural local chat and Bible/source interface",
+  "title": "OMEGA Bible & Public Sources · related retrieval v4",
   "repository": "infinityuniverseofknowledge-cloud/OMEGA-FRONTIER-RESEARCH-ENGINE",
   "branch": "zapia/omega-bible-wiki-v3-2027-01-01",
   "html_path": "research/OMEGA_BIBLE_WIKI_LAB_V3/OMEGA_BIBLE_WIKI_LAB_V3.html",
   "package_path": "research/OMEGA_BIBLE_WIKI_LAB_V3/OMEGA_BIBLE_WIKI_LAB_V4_PACKAGE.zip",
-  "html_bytes": 1903480,
-  "html_sha256": "e00b307fc8aba36ee78ae4a2341400eae6a2a8ad34f8ea1b83f41a0df04e5172",
-  "package_bytes": 3158023,
-  "package_sha256": "cef0e51d52fdb9748ee54136d95f34dd6560e77619ca1420b75626808d13e545",
-  "embedded_corpus": {
+  "html_bytes": 1911904,
+  "html_sha256": "ae41d7bd4abf1ee238beaa941bf41ec4a77d363eeb59281834d601bc27796556",
+  "package_bytes": 3164985,
+  "package_sha256": "2bd9afa3b79da6b93cdf2e49148f719660cc82ad8d2fb57ef1d14f8480be4b4d",
+  "corpus": {
     "verses": 31100,
     "books": 66,
     "sha256": "ae69ea5b74ff63f946932cc1828f03b24b6a5cb935c8f90560b5904aa67bdc18"
   },
-  "features": [
-    "local lexical Bible retrieval with citations",
-    "local procedural chat with intent rules, short RAM context, safe math parser, story tool, fallback policy, execution trace",
-    "procedural story planner",
-    "explicit-click-only Wikipedia/OpenAlex queries"
+  "new_features": [
+    "local inverted index, lexical IDF-style ranking",
+    "related-term extraction with stopword suppression and relevance-weighted random picks within related matching passages",
+    "short synthesis, distinct from verbatim verse quotations and with references",
+    "chat topic may be explicitly forwarded to Wikipedia/OpenAlex search panel",
+    "source/API catalog records separate from local scripture excerpts"
   ],
   "tests": {
-    "embedded corpus parse passed": true,
-    "JavaScript syntax parsed with ES2017 parser (modern optional-chain substitution for parser limitation)": true,
-    "full browser E2E": "not run; browser unavailable"
+    "JS syntax parsed with ES2017 parser after compatibility substitutions": true,
+    "corpus embedded and decompressed count/hash checked": true,
+    "offline ranking spot-checks over corpus done": true,
+    "live API browser integration": false,
+    "browser E2E": false
   },
   "limitations": [
-    "Tiny MLP remains incoherent and does not power chat",
-    "Procedural assistant is not a general LLM",
-    "online API fetches depend on browser/network CORS",
-    "GitHub branch storage does not provide training compute or unlimited workspace",
-    "No production/main branch changes"
+    "Search remains lexical; topical polysemy/context may lead to imperfect matches",
+    "random selection is weighted among retrieved terms, not a semantic model",
+    "OpenAlex/Wikipedia sources should be reviewed and rights of papers are not assumed",
+    "model trained earlier still incoherent; not used for chat",
+    "main/production remain unchanged"
   ]
 }
