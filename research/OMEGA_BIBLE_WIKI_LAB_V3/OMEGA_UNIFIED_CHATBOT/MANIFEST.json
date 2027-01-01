@@ -1,17 +1,22 @@
 {
-  "release": "V5",
-  "title": "OMEGA Local Neural Language Model",
-  "html_bytes": 2057463,
-  "html_sha256": "325032e0277fa7266a5c7e601a225ea04fa70984df886bb784ef6bc3443e40dc",
-  "datasets": {
-    "bible_verses": 31100,
-    "books": 66,
-    "stories": 880,
+  "release": "V7",
+  "title": "OMEGA ByteLM local experimental trainer",
+  "html_bytes": 2060333,
+  "html_sha256": "afd705839d5745f8eb367ba9f224697f0d82eec8318e046d143e5afbe7c2da38",
+  "dataset_counts": {
+    "Bible verses": 31100,
+    "synthetic stories": 880,
     "phrases": 64
   },
   "model": {
-    "architecture": "word-level MLP next-token predictor; configurable context/dimensions; not a general LLM",
-    "context": "user configurable 2-4 words; default 3",
+    "version": "omega-byte-mlp-v2",
+    "architecture": "UTF-8 byte-level short-context MLP next-byte predictor; not transformer/general LLM",
+    "alphabet": "256 byte tokens + 4 controls",
+    "context": [
+      8,
+      16,
+      32
+    ],
     "embedding_dim": [
       16,
       24,
@@ -22,17 +27,16 @@
       64,
       96
     ],
-    "vocab_cap": [
-      256,
-      384,
-      512
-    ],
-    "optimizer": "Adam with gradient clipping",
-    "training": "manual click only, on-device, IndexedDB persistence; optional training on chat turns is unchecked by default",
-    "model_parameters": "computed after train; depends on chosen vocabulary and dimensions",
+    "training_on_build": false,
     "weights_downloaded": false,
-    "training_performed_during_build": false,
-    "browser_training": "included but not executed or runtime-verified"
+    "weights_shipped": false
+  },
+  "validation": {
+    "javascript_syntax": "passed",
+    "embedded_data": "parsed",
+    "synthetic_node_training": "loss 5.557 -> 2.899 -> 2.742 in 2 epochs, toy fixture only",
+    "actual_corpus_training": "not run",
+    "browser_e2e": "not run"
   },
   "source_archives": [
     "OMEGA_BIBLE_WIKI_LAB_V3.zip",
@@ -43,16 +47,9 @@
     "OMEGA_NATIVE_NEXO_MIN_V2_EXPERIMENT.zip",
     "OMEGA_STORY_SQL_LAB.zip"
   ],
-  "validation": {
-    "js_syntax": "parsed with ES2017 parser compatibility substitutions",
-    "embedded_data": "decompressed and parsed",
-    "browser_e2e": "not run; trainer, IndexedDB and exported model not runtime-certified"
-  },
   "limitations": [
-    "Not a general-purpose LLM",
-    "Small local corpus and short context",
-    "No broad factual or instruction-following reliability",
-    "Validation loss does not demonstrate general capability"
-  ],
-  "browser_e2e": "not run; no training or output measured"
+    "UTF-8 byte coverage is not semantic vocabulary or comprehensive language knowledge.",
+    "Continuation MLP is not an instruction-following model.",
+    "No browser E2E for training, IndexedDB or standalone HTML export."
+  ]
 }
