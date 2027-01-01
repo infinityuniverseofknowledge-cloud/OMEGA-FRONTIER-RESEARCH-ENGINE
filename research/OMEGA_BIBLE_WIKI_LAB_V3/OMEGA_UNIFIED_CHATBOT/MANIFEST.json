@@ -1,55 +1,61 @@
 {
-  "release": "V7",
-  "title": "OMEGA ByteLM local experimental trainer",
-  "html_bytes": 2060333,
-  "html_sha256": "afd705839d5745f8eb367ba9f224697f0d82eec8318e046d143e5afbe7c2da38",
-  "dataset_counts": {
+  "version": "V8",
+  "purpose": "Improved local conversation routing, lexical evidence selection and short context around same in-HTML neural model",
+  "html_sha256": "611a041791e32cae012abd2a2559666efd587f93bca0e9028117a5a5cba11e9a",
+  "corpus": {
     "Bible verses": 31100,
     "synthetic stories": 880,
     "phrases": 64
   },
-  "model": {
+  "changes": [
+    "intent router: smalltalk/math/fiction/Bible/research/local search",
+    "query-coverage lexical retrieval; Bible gated to explicit Bible request",
+    "unknown factual questions marked no-evidence",
+    "last eight turns/topic restored from same-tab sessionStorage",
+    "visible Top-K byte generation control",
+    "expanded synthetic router/neural self-tests"
+  ],
+  "neural_model": {
+    "type": "short-context UTF-8 byte-level MLP next-byte predictor",
     "version": "omega-byte-mlp-v2",
-    "architecture": "UTF-8 byte-level short-context MLP next-byte predictor; not transformer/general LLM",
-    "alphabet": "256 byte tokens + 4 controls",
+    "alphabet": 260,
     "context": [
       8,
       16,
       32
     ],
-    "embedding_dim": [
-      16,
-      24,
-      32
-    ],
-    "hidden_units": [
-      32,
-      64,
-      96
-    ],
-    "training_on_build": false,
-    "weights_downloaded": false,
-    "weights_shipped": false
+    "dimensions": {
+      "embedding": [
+        16,
+        24,
+        32
+      ],
+      "hidden": [
+        32,
+        64,
+        96
+      ]
+    },
+    "not_general_LLM": true,
+    "release_trained": false,
+    "weights_downloaded": false
   },
-  "validation": {
-    "javascript_syntax": "passed",
-    "embedded_data": "parsed",
-    "synthetic_node_training": "loss 5.557 -> 2.899 -> 2.742 in 2 epochs, toy fixture only",
-    "actual_corpus_training": "not run",
+  "tests": {
+    "js_syntax": "pass",
+    "dataset_decode": "pass",
+    "internal_selftest": "9 checks pass",
+    "synthetic_train_loss": [
+      5.557,
+      2.899,
+      2.742
+    ],
+    "actual_corpus_train": "not run",
     "browser_e2e": "not run"
   },
-  "source_archives": [
-    "OMEGA_BIBLE_WIKI_LAB_V3.zip",
-    "OMEGA_FUSION_LAB.zip",
-    "OMEGA_MICROSTORY_LAB_OFFLINE.zip",
-    "OMEGA_MICROSTORY_RESEARCH_V2.zip",
-    "OMEGA_NATIVE_NEXO_MIN_V1_EXPERIMENT.zip",
-    "OMEGA_NATIVE_NEXO_MIN_V2_EXPERIMENT.zip",
-    "OMEGA_STORY_SQL_LAB.zip"
-  ],
-  "limitations": [
-    "UTF-8 byte coverage is not semantic vocabulary or comprehensive language knowledge.",
-    "Continuation MLP is not an instruction-following model.",
-    "No browser E2E for training, IndexedDB or standalone HTML export."
+  "limits": [
+    "Heuristic retrieval, not semantic entailment",
+    "Byte coverage is not semantic vocabulary",
+    "Not a general instruction-following or ChatGPT-class assistant",
+    "No browser E2E for training, persistence or export"
   ]
 }
