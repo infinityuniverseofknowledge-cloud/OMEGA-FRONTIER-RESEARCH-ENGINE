@@ -1,14 +1,38 @@
 {
-  "release": "V4",
-  "title": "OMEGA Local Conversational Core",
-  "version": "4",
-  "html_bytes": 2041270,
-  "html_sha256": "e80441e68440f4c1d02a4c83ac65d407b37e5efd85ab7e748602c7e0f2cb880e",
-  "data": {
-    "verses": 31100,
+  "release": "V5",
+  "title": "OMEGA Local Neural Language Model",
+  "html_bytes": 2057463,
+  "html_sha256": "325032e0277fa7266a5c7e601a225ea04fa70984df886bb784ef6bc3443e40dc",
+  "datasets": {
+    "bible_verses": 31100,
     "books": 66,
     "stories": 880,
     "phrases": 64
+  },
+  "model": {
+    "architecture": "word-level MLP next-token predictor; configurable context/dimensions; not a general LLM",
+    "context": "user configurable 2-4 words; default 3",
+    "embedding_dim": [
+      16,
+      24,
+      32
+    ],
+    "hidden_units": [
+      32,
+      64,
+      96
+    ],
+    "vocab_cap": [
+      256,
+      384,
+      512
+    ],
+    "optimizer": "Adam with gradient clipping",
+    "training": "manual click only, on-device, IndexedDB persistence; optional training on chat turns is unchecked by default",
+    "model_parameters": "computed after train; depends on chosen vocabulary and dimensions",
+    "weights_downloaded": false,
+    "training_performed_during_build": false,
+    "browser_training": "included but not executed or runtime-verified"
   },
   "source_archives": [
     "OMEGA_BIBLE_WIKI_LAB_V3.zip",
@@ -19,16 +43,16 @@
     "OMEGA_NATIVE_NEXO_MIN_V2_EXPERIMENT.zip",
     "OMEGA_STORY_SQL_LAB.zip"
   ],
-  "models_downloaded": false,
-  "trained": false,
-  "weights_merged": false,
-  "conversation_core": "rule-based local conversational system, not an LLM",
-  "web_calls": "explicit opt-in only; no load-time calls",
-  "browser_e2e": "not run",
   "validation": {
-    "js_parse": "passed; older parser compatibility substitutions for optional chaining",
-    "datasets": "gzip/base64 decompressed and JSON parsed",
-    "no_external_script_src": true,
-    "session_storage_context": "present, clear action removes entries"
-  }
+    "js_syntax": "parsed with ES2017 parser compatibility substitutions",
+    "embedded_data": "decompressed and parsed",
+    "browser_e2e": "not run; trainer, IndexedDB and exported model not runtime-certified"
+  },
+  "limitations": [
+    "Not a general-purpose LLM",
+    "Small local corpus and short context",
+    "No broad factual or instruction-following reliability",
+    "Validation loss does not demonstrate general capability"
+  ],
+  "browser_e2e": "not run; no training or output measured"
 }
