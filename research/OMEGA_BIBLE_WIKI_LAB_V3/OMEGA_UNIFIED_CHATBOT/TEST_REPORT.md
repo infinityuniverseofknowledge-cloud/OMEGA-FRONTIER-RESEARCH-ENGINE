@@ -1,10 +1,12 @@
-# Verification report — OMEGA conversational core V3
+# OMEGA Local Conversational Core V4 — verification
 
-- Added an embedded Portuguese conversation layer for common greetings, thanks, farewells, identity/capabilities and apology/repair turns. These are answered directly without lexical search; the web opt-in is suppressed for smalltalk.
-- No-evidence responses now plainly state the local sources did not support an answer, avoiding synthetic filler.
-- Substantive queries still use the procedural local evidence pipeline; optional Wikipedia/OpenAlex remains explicit opt-in.
-- This embedded layer is a transparent rule-based conversational component, not a home-trained LLM. Universal topic recognition cannot be claimed. Existing tiny models remain isolated experimental continuers.
-- Arithmetic uses JS Number, not exact rational math.
-- Seven original ZIPs and the three model pages retained. No model download, training or weight fusion.
-- JS syntax parse and embedded-data decompression checked. Browser E2E is not run; live UI and external APIs are not certified.
-- Published only to experimental branch; main untouched.
+- The UI's default local prompt path invokes a conversation-intent layer first, then short context/subject resolution, then tool selection and grounded retrieval. Common social messages do not query the corpora or call web APIs.
+- Covered direct-response classes in static inspection: greetings, thanks, farewells, identity/capabilities, apology/repair, previous-user-message / previous-answer reference, “explain more”, simple acknowledgments.
+- Math extraction is restricted to numeric/operator expressions before the existing parser. The parser is explicitly labeled as JS Number, not exact rational math.
+- Procedural story generation is fiction-labeled; local retrieval returns literal excerpts/citations; no local evidence leads to an honest limitation and optional external-search suggestion.
+- Short context stored in tab `sessionStorage` (latest 8 exchanges and topic); Clear session removes it.
+- External scripts: none. Wikipedia/OpenAlex only on explicit checkbox plus send, with no load-time API calls.
+- JS parsed successfully with an ES2017 parser after substituting two optional-chain expressions for that parser's compatibility. 31,100 verses, 880 story records and 64 phrase records all decompressed and JSON-parsed.
+- Seven original experiment ZIPs and three model wrapper pages are retained in the release archive; weights remain separate.
+- ZIP integrity verification: `ZipFile.testzip() == None`.
+- **Not verified:** live browser end-to-end rendering, arithmetic behavior in-browser, actual web API CORS calls and local model iframe generation. This is a prototype, not a full LLM.
