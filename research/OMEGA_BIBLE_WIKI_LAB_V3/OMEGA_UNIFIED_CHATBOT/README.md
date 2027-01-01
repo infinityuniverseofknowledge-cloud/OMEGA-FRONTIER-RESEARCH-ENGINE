@@ -1,9 +1,14 @@
-# OMEGA Local Conversational Core + ByteLM V7
+# OMEGA local conversational core + ByteLM V8 (experimental)
 
-The single `index.html` combines the existing local tools/conversation and an optional, on-device neural trainer. The model is a real but very small UTF-8 byte-level next-byte MLP: 256 byte values + 4 control symbols; configurable context 8/16/32 bytes, embeddings 16/24/32 and hidden units 32/64/96. It includes manual training, sample/epoch/Adam-rate controls, train and held-out validation loss, a document split, stop with previous weights preserved, best validation checkpoint, IndexedDB storage, synthetic self-test, temperature/top-K continuation, and HTML export with learned weights embedded. User chat is omitted from training unless its checkbox is explicitly selected. Nothing auto-trains; no model was downloaded.
+This version improves the *deterministic conversation layer around the neural model* rather than claiming a breakthrough in its weights. In the same single-file app it adds:
 
-This is a short-context continuation model, **not a Transformer or general LLM**. Byte coverage can represent UTF-8 characters; that does not mean every word or meaning is known. It is not reliable for instructions, broad reasoning or facts, and must not be presented as ChatGPT.
+- explicit intent separation for simple math, fictional writing, Bible lookup, web research and local retrieval; short procedural fiction is labeled as fiction and carries the user's requested theme;
+- lexical retrieval that requires query-term coverage, penalizes partial matches, defaults to story/phrase corpora, and only consults Bible passages on an explicit Bible/verse request; matched excerpts are identified as textual matches rather than inferred answers;
+- no-evidence labeling for unsupported factual questions, greetings/context follow-ups, and restoration of the last eight chat turns/topic after refresh from the browser's own sessionStorage;
+- visible Top-K control for byte generation; without trained weights it cannot generate, and the byte MLP is still a short-context continuation model, not an instruction-following chatbot.
 
-Bundled data: 31,100 Bible verses, 880 synthetic story records and 64 phrases. Seven earlier experiment archives and legacy model pages remain included. Bible Livre/PORBLJ attribution remains in About. External Wikipedia/OpenAlex search is explicit opt-in.
+The trainer remains a compact UTF-8 next-byte MLP: 256 byte values + 4 controls, context 8/16/32, embeddings 16/24/32, hidden units 32/64/96. Manual local training includes document-level holdout, a best observed validation checkpoint, stop-with-prior-weights, IndexedDB and standalone HTML export. Training is opt-in; user turns enter only if the checkbox is selected. No model was downloaded or trained in the released file.
 
-A Node 22 synthetic-corpus run of two epochs updated weights and reduced held-out loss 5.557 → 2.899 → 2.742 on the small artificial fixture. This only validates the training loop and tiny next-byte target; it says nothing about natural-language ability or performance on the actual project corpus. No actual corpus training was run. Browser end-to-end behavior, IndexedDB and exported HTML were not tested.
+The corpus remains 31,100 Bible verses, 880 synthetic stories and 64 phrases. Original project ZIPs and local older model pages are retained. External Wikipedia/OpenAlex calls stay explicit opt-in.
+
+Tests: script syntax, corpora decoding, and nine synthetic internal checks (variable context and document holdout, real weight updates, UTF-8, weight serialization, greeting, math, labeled fiction, abstention without source, short follow-up context). These tests establish selected code paths, not broad conversation skill. Browser E2E, actual-corpus neural training, IndexedDB and self-contained exported HTML have not been verified. The model is nowhere near a general competent ChatGPT.
