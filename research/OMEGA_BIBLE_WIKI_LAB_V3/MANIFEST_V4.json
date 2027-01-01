@@ -1,17 +1,34 @@
 {
-  "name": "OMEGA Bible & Sources Offline HTML v4",
-  "repo": "infinityuniverseofknowledge-cloud/OMEGA-FRONTIER-RESEARCH-ENGINE",
+  "title": "OMEGA V4 procedural local chat and Bible/source interface",
+  "repository": "infinityuniverseofknowledge-cloud/OMEGA-FRONTIER-RESEARCH-ENGINE",
   "branch": "zapia/omega-bible-wiki-v3-2027-01-01",
-  "source_zip_sha256": "60ebfc322853fcef27aa5d747bf523950f2c2ecebd8067718563af92bbc3e819",
-  "dataset_sha256": "ae69ea5b74ff63f946932cc1828f03b24b6a5cb935c8f90560b5904aa67bdc18",
-  "html_sha256": "1a78b4e5e487475c58cf3e48337b1ce7745894830def86a5ada4d4e35e9fbfb3",
-  "html_bytes": 1890728,
-  "verses": 31100,
-  "books": 66,
-  "offline_bible_search": "static validation of embedded corpus; browser E2E not tested",
-  "wikipedia_openalex": "only explicit online search; not called on page load",
-  "original_tinystories_weights_modified": false,
-  "main_modified": false,
-  "production_published": false,
-  "model_quality": "tiny CPU model output incoherent and does not power HTML; story panel is rule-based"
+  "html_path": "research/OMEGA_BIBLE_WIKI_LAB_V3/OMEGA_BIBLE_WIKI_LAB_V3.html",
+  "package_path": "research/OMEGA_BIBLE_WIKI_LAB_V3/OMEGA_BIBLE_WIKI_LAB_V4_PACKAGE.zip",
+  "html_bytes": 1903480,
+  "html_sha256": "e00b307fc8aba36ee78ae4a2341400eae6a2a8ad34f8ea1b83f41a0df04e5172",
+  "package_bytes": 3158023,
+  "package_sha256": "cef0e51d52fdb9748ee54136d95f34dd6560e77619ca1420b75626808d13e545",
+  "embedded_corpus": {
+    "verses": 31100,
+    "books": 66,
+    "sha256": "ae69ea5b74ff63f946932cc1828f03b24b6a5cb935c8f90560b5904aa67bdc18"
+  },
+  "features": [
+    "local lexical Bible retrieval with citations",
+    "local procedural chat with intent rules, short RAM context, safe math parser, story tool, fallback policy, execution trace",
+    "procedural story planner",
+    "explicit-click-only Wikipedia/OpenAlex queries"
+  ],
+  "tests": {
+    "embedded corpus parse passed": true,
+    "JavaScript syntax parsed with ES2017 parser (modern optional-chain substitution for parser limitation)": true,
+    "full browser E2E": "not run; browser unavailable"
+  },
+  "limitations": [
+    "Tiny MLP remains incoherent and does not power chat",
+    "Procedural assistant is not a general LLM",
+    "online API fetches depend on browser/network CORS",
+    "GitHub branch storage does not provide training compute or unlimited workspace",
+    "No production/main branch changes"
+  ]
 }
