@@ -1,0 +1,43 @@
+{
+  "version": "3",
+  "purpose": "unified procedural chatbot interface, retrieval, deterministic tools, optional explicit online research",
+  "html_sha256": "858bae49fefb42102859e2cb7fdd77c59a132a3df2686e83a1b403834b9c1283",
+  "html_bytes": 2038768,
+  "datasets": {
+    "bible_verses": 31100,
+    "books": 66,
+    "synthetic_stories": 880,
+    "phrases": 64
+  },
+  "architecture": "procedural orchestration of distinct components, not model-weight fusion",
+  "web_apis": "opt-in checkbox; no network at load or regular local prompt",
+  "neural_models": "prior local payloads retained, optional isolated continuers; no download/retrain/fusion",
+  "verification": {
+    "js_parse": "passed, older ES parser with optional chaining substitutions",
+    "embedded_data": "decompressed/parsed",
+    "zip": "to be verified after archive creation",
+    "browser_e2e": "not run"
+  },
+  "known_limits": [
+    "Number arithmetic is not exact rational arithmetic.",
+    "Lexical association is not semantic entailment.",
+    "Browser and API CORS/runtime behavior not E2E validated.",
+    "NEXO/TinyStories do not provide reliable instruction-following."
+  ],
+  "original_archives": [
+    "OMEGA_BIBLE_WIKI_LAB_V3.zip",
+    "OMEGA_FUSION_LAB.zip",
+    "OMEGA_MICROSTORY_LAB_OFFLINE.zip",
+    "OMEGA_MICROSTORY_RESEARCH_V2.zip",
+    "OMEGA_NATIVE_NEXO_MIN_V1_EXPERIMENT.zip",
+    "OMEGA_NATIVE_NEXO_MIN_V2_EXPERIMENT.zip",
+    "OMEGA_STORY_SQL_LAB.zip"
+  ],
+  "conversation_core": "rule-based Portuguese intents, not an LLM",
+  "behavior_fixes": [
+    "Direct response to common social/identity/help prompts.",
+    "No lexical search or web dispatch on smalltalk.",
+    "No evidence fallback says source coverage is insufficient without fake synthesis."
+  ],
+  "browser_e2e": "not run"
+}
