@@ -1,24 +1,29 @@
-# OMEGA Local Unified Chat — one interface
+# OMEGA Local Conversational Core V4
 
-## Open and run
-Open `index.html` in a recent desktop/mobile browser. All corpus records and three existing model experiments are inside this ZIP. The chat first handles common greetings, thanks, farewells, identity/help and apologies conversationally. For other messages, it uses one procedural pipeline per message: lexical evidence retrieval across Bible/stories/phrases, weighted related-word associations drawn from matching results, transparent synthesis, calculator when the input is an arithmetic expression, and a procedural story when requested. The optional checkbox explicitly opts the current prompt into Wikipedia/OpenAlex queries; otherwise no network calls are made. The separate API panel also remains available. No network request is triggered by page load.
+## What it is
+A self-contained browser prototype for conversational interaction over the already bundled corpora. It adds a transparent Portuguese rule-based conversation layer, short session context, intent-aware tool selection and source-aware local retrieval. It is **not a newly trained LLM and does not claim universal recognition or knowledge**. A full general-purpose LLM requires a substantially larger, legally reviewed training corpus, model architecture/training pipeline, compute and model evaluation; this HTML does not fabricate one.
 
-If the browser blocks `DecompressionStream` for a file URL, use a local static file viewer/server that serves the same directory; that is not a model download. Browser/API behavior can also depend on CORS/network.
+## Run
+Extract the ZIP and open `index.html` in a modern browser. The local chat/corpora need no external model download. Wikipedia/OpenAlex are queried only when the explicit external-source checkbox is checked and a message is sent. A separate API panel remains. Network/CORS behavior depends on browser and connectivity. Browser E2E has not yet been completed.
 
-## Included prior versions
-`original-experiments/` contains byte-for-byte copies of the available relevant chatbot research ZIPs in the workspace: Bible/Wikipedia/OpenAlex Lab v3; Microstory Research v2; Story SQL Lab; Fusion Lab; NEXO Native v1/v2; original Microstory Lab HTML/model archive. `models/` contains local wrappers with the model payloads already embedded in those project files. Nothing was downloaded and no model weights were combined or retrained.
+## Behavior
+- Direct responses for common greetings, thanks, farewells, help/capabilities, identity, apologies/repair and a small set of references to the previous turn.
+- Maintains recent turns/topic in `sessionStorage` for this browser tab/session; Clear session removes them. No server or account sync.
+- For factual content it searches the local Bible/stories/phrases, cites Bible references, distinguishes local evidence from lexical association, and admits when the local material has no answer.
+- Detects and evaluates an arithmetic expression embedded in ordinary text with a restricted parser. It uses JS `Number`, not exact rational arithmetic.
+- Creates a small procedural fictional story when requested. It does not present fiction as evidence.
+- Opt-in external Wikipedia PT / OpenAlex queries add public-source links; summaries/metadata still require source/context checks and are not proof.
+- Existing NEXO/TinyStories continuers remain isolated experimental tools. Their output is not a grounded assistant response.
 
-## Unified functions
-- 31,100 licensed PORBLJ verses / 66 books, with book/chapter/verse citation.
-- 880 synthetic story examples and 64 short phrases from prior experiments, searchable with an in-memory inverted lexical index and IDF-style score. This is SQL/FTS-inspired, not SQLite executing in the browser.
-- Related terms are weighted by corpus rarity and passage match; stochastic selection samples only from the retrieved related set. Bible excerpts remain literal and cited; a synthesis is labeled and is not a new verse or theological interpretation.
-- Safe-surface arithmetic parser with a strict operator/number whitelist; not `eval`. It uses JavaScript `Number`, so decimal results are not exact rational arithmetic.
-- Procedural 8-beat story builder.
-- Explicit user-triggered Wikipedia PT / OpenAlex search with result links and separate source/license notices.
-- Optional local NEXO v1, NEXO v2, TinyStories continuation. These are tiny next-token continuation models, not instruction-following chatbots. Prior tests found incoherence, so outputs are explicitly labeled experimental and should not be used for facts.
-- Short-lived chat context is in page memory only; clear the session to erase it.
+## Included data and original projects
+- Bible Livre/PORBLJ: 31,100 verses / 66 books, with citation; CC BY 3.0 Brasil. Attribute Diego Santos, Mario Sérgio and Marco Teles.
+- 880 synthetic story records and 64 phrase records, preserved from prior experiments.
+- Original experiment ZIPs retained under `original-experiments/` (seven archives); prior model HTMLs under `models/`.
+- No new weights downloaded, no training and no weight fusion.
 
-## Limits and rights
-Bíblia Livre / PORBLJ Textus Receptus is attributed to Diego Santos, Mario Sérgio and Marco Teles, CC BY 3.0 Brasil. Preserve attribution/license when reusing its text. Wikipedia pages carry page-specific terms; attribution/ShareAlike may apply. OpenAlex CC0 covers metadata, not full texts. NEXO literary source rights were assessed for Project Gutenberg US; that is not an automatic Brazil public-domain determination. Do not redistribute all corpus/model contents commercially without a separate rights review.
-
-This is a functional browser prototype with distinct rule-based tools. It is not a complete LLM and does not merge the incompatible neural weights. No E2E browser test was possible in the previous capped browser session; APIs and model iframe flows therefore require a real-browser smoke test before treating them as certified.
+## Limitations
+- Recognition is finite, rule-based intent detection, not “all topics.” Retrieval is lexical, not semantic entailment.
+- No-match means these bundled local sources do not support an answer; optional external search is the next tool.
+- No browser-end-to-end test in this release. Static syntax/data/package validation does not certify UI behavior, API CORS or neural iframe execution.
+- OpenAlex CC0 applies to metadata, not article full text. Wikipedia rights are page-specific. Gutenberg being public domain in the US does not settle Brazilian rights for derivative model contents.
+- Experimental/public release only. No main branch, Pages, production or deployment changes.
