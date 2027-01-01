@@ -1,0 +1,17 @@
+{
+  "name": "OMEGA Bible & Sources Offline HTML v4",
+  "repo": "infinityuniverseofknowledge-cloud/OMEGA-FRONTIER-RESEARCH-ENGINE",
+  "branch": "zapia/omega-bible-wiki-v3-2027-01-01",
+  "source_zip_sha256": "60ebfc322853fcef27aa5d747bf523950f2c2ecebd8067718563af92bbc3e819",
+  "dataset_sha256": "ae69ea5b74ff63f946932cc1828f03b24b6a5cb935c8f90560b5904aa67bdc18",
+  "html_sha256": "717964a31acbca2ceec127838da0370b3f7205bf0ebd8cf250ae2452389b4cd6",
+  "html_bytes": 1890684,
+  "verses": 31100,
+  "books": 66,
+  "offline_bible_search": "static validation of embedded corpus; browser E2E not tested",
+  "wikipedia_openalex": "only explicit online search; not called on page load",
+  "original_tinystories_weights_modified": false,
+  "main_modified": false,
+  "production_published": false,
+  "model_quality": "tiny CPU model output incoherent and does not power HTML; story panel is rule-based"
+}
