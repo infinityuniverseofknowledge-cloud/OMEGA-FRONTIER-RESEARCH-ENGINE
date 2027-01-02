@@ -1,8 +1,9 @@
-# V11 test report
+# V12 test report
 
-- JS syntax parses; embedded data payloads decode/parse (31,100 verses, 880 stories, 64 phrases).
-- Synthetic self-test passes: 12 core assertions; current neural checks include variable context/holdout, nonzero embedding update, UTF-8, old one-layer serialization, two-layer matrix update + serialization, one-layer compatibility, high-dimensional parameter count/seed, greeting, math, fiction, abstention, context.
-- Max config D64/H256/C32/depth2: 673,796 actual and estimated trainable floats; ~2.57 MiB weights float32, ~7.71 MiB including Adam first+second moment arrays, excluding JS object/activation/temp overhead. JSON-array persistence expands values; measured one round-trip around 13.5 MB JSON in Node.
-- V2 one-layer fixture restores under V3 format with no second-layer arrays.
-- Two-epoch toy fixture held-out loss 5.563 → 3.392. Not evidence of language competence.
-- No model weights downloaded or trained in package, no real corpus training, no browser E2E, IndexedDB or exported HTML test. No broad quality benchmark.
+- JavaScript syntax parsed; embedded data decoded: 31,100 / 880 / 64.
+- 13 structured reasoner cases passed: query routes and evidence-card fields, compare coverage and lexical caveats.
+- Task-conditioned network: synthetic test updates task vectors, produces different logits for mode 1 vs 2, serializes/restores the four-vector matrix; legacy v2 model restores with neutral zero vectors.
+- Parameter count max: 674,820 actual equals estimator; ~2.58 MiB float32 weights, ~7.72 MiB with first+second Adam moments.
+- Synthetic per-mode holdout loss after 4 epochs: 5.563→2.925 (Bible-style), 5.569→3.118 (fiction), 5.554→2.958 (phrase). Tiny synthetic fixture; only numerical optimization proof.
+- The task IDs label corpus type, not request semantics. User chooses generation mode manually. No inference of task from arbitrary prompt yet. No pretrained knowledge; no LLM-level reasoning.
+- Not run: browser UI end-to-end, IndexedDB/export, actual corpus training, live API/CORS; no broad qualitative benchmark.
