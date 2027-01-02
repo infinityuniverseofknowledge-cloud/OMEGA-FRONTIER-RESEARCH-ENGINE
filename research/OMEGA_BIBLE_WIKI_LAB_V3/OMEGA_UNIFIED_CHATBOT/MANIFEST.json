@@ -1,43 +1,40 @@
 {
-  "version": "V13",
-  "sha256_html": "725d50f2436c29e8844e0b7d1688ac903a96150b9e61436ba1fa24029c34c349",
-  "design": "configurable depth byte-MLP with learned task conditioning; OMEGA-R unchanged",
-  "maximum_architecture_parameters": 3039748,
-  "trainer_hard_limit": 2300000,
-  "heavy_checkbox_threshold": 1000000,
+  "version": "V14",
+  "sha256_html": "d78b820205654ca3403d1ef1b1ec68c416713615f8f2683e7b2358a74c38e001",
+  "architecture": "OMEGA-Cascade: learned byte positions, last-position causal single-head Q/K/V attention, residual context summary, task conditioning, 1–8 dense layers",
   "config_profiles": {
-    "default": 223108,
-    "D64_H512_C32_depth4": 1989124,
-    "D64_H512_C32_depth5": 2251780,
-    "D64_H512_C32_depth8": 3039748
+    "attention_D64_H512_C32_depth8": 2038276,
+    "MLP_D64_H512_C32_depth8": 3039748,
+    "attention_D16_H32_C8_depth3": 16420
   },
-  "memory_max_weights_mib": 11.6,
-  "memory_max_adam_mib": 34.79,
+  "safety": {
+    "heavy_checkbox_above": 1000000,
+    "hard_training_limit": 2300000
+  },
   "tests": {
     "node_syntax": "pass",
-    "corpora": [
+    "prior_assertions": "13/13",
+    "QKVP_and_all_dense_grads": "pass",
+    "serialization_and_legacy": "pass synthetic",
+    "attention_fixture_loss": [
+      3.45,
+      3.29
+    ],
+    "corpus_counts": [
       31100,
       880,
       64
     ],
-    "reasoner_and_neural": "13/13",
-    "four_layer_gradients": "pass",
-    "v2_v3_migration": "pass synthetic fixtures",
-    "toy_training": [
-      3.024,
-      2.897
-    ],
-    "actual_corpus_training": "not run",
     "browser_e2e": "not run",
+    "actual_corpus_training": "not run",
     "downloads": false,
-    "release_trained_weights": false
+    "release_weights_trained": false
   },
   "limits": [
-    "Parameter count is not general intelligence",
-    "Bytes are not a semantic tokenizer",
-    "Random initialization has no pretrained knowledge",
-    "Full max profile is not trained; trainer caps at 2.3m",
-    "Local browser hardware profiling not done"
-  ],
-  "architecture_max_params": 3039748
+    "byte-level next-token model, no general instruction tuning",
+    "random initialization has no pretrained knowledge",
+    "architecture not demonstrated novel worldwide",
+    "loss fixture is not competence proof",
+    "no hardware/browser resource profiling"
+  ]
 }
