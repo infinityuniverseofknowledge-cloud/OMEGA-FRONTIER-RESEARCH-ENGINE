@@ -1,35 +1,40 @@
 {
-  "version": "V10",
-  "label": "OMEGA Local Reasoning Core, deterministic orchestration; no model download",
-  "html_sha256": "a0aa238357b2bc38ef755f1f889de9be961a7387f3fbe95c754cec5365297d10",
-  "corpus": {
-    "Bible verses": 31100,
-    "synthetic stories": 880,
-    "phrases": 64
+  "version": "V11",
+  "focus": "optional second trainable dense layer; configurable up to 673796 parameters; no downloads",
+  "html_sha256": "2e1b25ed56fbff78258647340dc61354f8cc0228897e42d61b695926a5bb1c3c",
+  "max_config": {
+    "vocabulary_symbols": 260,
+    "context_bytes": 32,
+    "embedding": 64,
+    "hidden_units": 256,
+    "tanh_layers": 2,
+    "trainable_parameters": 673796,
+    "weights_mib_float32": 2.57,
+    "weights_plus_adam_mib_approx": 7.71
   },
-  "changes": [
-    "explicit task planner/tool router",
-    "safe local math, social reply, labeled procedural fiction, scripture/local evidence pathways",
-    "external APIs remain opt-in",
-    "comparison parser and separate API queries for each compared item",
-    "side-specific cited evidence; decline winner without comparable criteria",
-    "visible trace reports tool plan and limits"
-  ],
   "tests": {
-    "syntax": "pass",
-    "corpus_decode": "pass",
-    "core_synthetic_assertions": "12/12",
-    "neural_context_checks": "9 existing checks pass",
-    "mock_compare_requests": 4,
-    "actual_browser_E2E": "not run",
-    "live_browser_APIs": "not run",
-    "model_downloaded": false,
-    "weights_trained": false
+    "js_syntax": "pass",
+    "corpus_decode": [
+      31100,
+      880,
+      64
+    ],
+    "synthetic_core_and_neural_checks": "pass; 12 core + model path tests",
+    "old_v2_restore": "pass synthetic fixture",
+    "large_param_estimator_matches": "pass",
+    "two_epoch_fixture_val_loss": [
+      5.563,
+      3.392
+    ],
+    "actual_corpus_training": "not run",
+    "browser_e2e": "not run",
+    "downloaded_weights": false,
+    "trained_weights_in_package": false
   },
   "limits": [
-    "This is not a pretrained LLM, not a general language model, not autonomous human-like reasoning.",
-    "Routing and retrieval use heuristics, not semantic understanding.",
-    "The byte MLP remains a short-context next-byte experiment.",
-    "No web API until user opt-in; browser CORS unverified."
+    "parameter count is not measured intelligence",
+    "byte next-token MLP is not an instruction-following LLM",
+    "random initialization has no pretrained knowledge",
+    "training fit/performance and browser storage not fully validated"
   ]
 }
