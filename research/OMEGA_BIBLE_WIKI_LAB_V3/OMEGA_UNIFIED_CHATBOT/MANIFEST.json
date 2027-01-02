@@ -1,60 +1,43 @@
 {
-  "version": "V12",
-  "features": [
-    "ByteTaskLM: task-conditioned byte MLP with trainable corpus-category vectors",
-    "OMEGA-R: auditable deterministic reasoning/evidence ledger in chat",
-    "external APIs still opt-in",
-    "no weight/data downloads"
-  ],
-  "sha256_html": "0f77656b54566b4d66db3f2b2807516e21d3b2380536a4d3410688c807186a1e",
-  "model": {
-    "architecture": "Byte-level next-token MLP, one/two tanh layers + learned task embedding",
-    "task_modes": [
-      "free/chat",
-      "Bible style",
-      "fiction",
-      "short phrase"
-    ],
-    "max_parameters": 674820,
-    "weights_float32_mib": 2.57,
-    "weights_plus_adam_mib": 7.72,
-    "pretrained": false,
-    "trained_release_weights": false
+  "version": "V13",
+  "sha256_html": "725d50f2436c29e8844e0b7d1688ac903a96150b9e61436ba1fa24029c34c349",
+  "design": "configurable depth byte-MLP with learned task conditioning; OMEGA-R unchanged",
+  "maximum_architecture_parameters": 3039748,
+  "trainer_hard_limit": 2300000,
+  "heavy_checkbox_threshold": 1000000,
+  "config_profiles": {
+    "default": 223108,
+    "D64_H512_C32_depth4": 1989124,
+    "D64_H512_C32_depth5": 2251780,
+    "D64_H512_C32_depth8": 3039748
   },
-  "corpus": {
-    "verses": 31100,
-    "stories": 880,
-    "phrases": 64
-  },
+  "memory_max_weights_mib": 11.6,
+  "memory_max_adam_mib": 34.79,
   "tests": {
-    "js_syntax": "pass",
-    "dataset_decode": "pass",
-    "reasoner_assertions": "13/13",
-    "task_update_and_serialization": "pass",
-    "v2_migration": "pass synthetic fixture",
-    "synthetic_holdout_losses": {
-      "Bible": [
-        5.563,
-        2.925
-      ],
-      "fiction": [
-        5.569,
-        3.118
-      ],
-      "phrase": [
-        5.554,
-        2.958
-      ]
-    },
-    "browser_e2e": "not run",
-    "indexeddb_export": "not run",
+    "node_syntax": "pass",
+    "corpora": [
+      31100,
+      880,
+      64
+    ],
+    "reasoner_and_neural": "13/13",
+    "four_layer_gradients": "pass",
+    "v2_v3_migration": "pass synthetic fixtures",
+    "toy_training": [
+      3.024,
+      2.897
+    ],
     "actual_corpus_training": "not run",
-    "live_api_cors": "not run"
+    "browser_e2e": "not run",
+    "downloads": false,
+    "release_trained_weights": false
   },
   "limits": [
-    "task vector is corpus category/style condition, not general natural language instruction following",
-    "OMEGA-R is deterministic tool/evidence orchestration, not a neural reasoner",
-    "metrics do not prove reasoning or quality",
-    "no actual model weights downloaded or trained in release"
-  ]
+    "Parameter count is not general intelligence",
+    "Bytes are not a semantic tokenizer",
+    "Random initialization has no pretrained knowledge",
+    "Full max profile is not trained; trainer caps at 2.3m",
+    "Local browser hardware profiling not done"
+  ],
+  "architecture_max_params": 3039748
 }
