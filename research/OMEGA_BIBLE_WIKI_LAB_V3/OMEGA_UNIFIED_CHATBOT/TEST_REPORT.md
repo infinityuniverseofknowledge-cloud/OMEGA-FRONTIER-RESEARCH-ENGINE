@@ -1,9 +1,8 @@
-# V13 test report
+# V14 validation report
 
-- Node syntax check pass; embedded corpus parse 31,100 verses, 880 stories, 64 phrases.
-- OMEGA-R + prior neural synthetic assertions: 13/13 pass.
-- Generic depth 4: actual 4-layer weight gradient updates and round-trip; V2/V3 legacy restore supported as one/two layers (synthetic fixture).
-- Counts: default D32/H128/C32/depth4 = 223,108; D64/H512/C32/depth4 = 1,989,124; depth5 = 2,251,780; depth8 max = 3,039,748. Max model params ~11.6 MiB float32; Adam weights+m/v ~34.8 MiB; training temporary buffers and JSON storage add more.
-- Trainer risk gate: >1m requires checkbox; >2.3m blocked, though initialization/parameter-count calculation up to 3.04m tested.
-- Small artificial 2-epoch training fixture completed: loss 3.024→2.897, depth4, 20,164 params. Not actual corpus/model quality evidence.
-- Not run: web browser end-to-end, actual user-corpus training, IndexedDB/export/real device resource profiling, broad benchmark. No downloaded or release trained weights.
+- Node syntax check passed; embedded corpus decode 31,100 verses, 880 stories, 64 phrases.
+- Existing deterministic/neural tests passed 13/13; augmented deep-depth test exercises 8-layer/attention architecture count, task weights and seed.
+- D16/H32/context8/depth3 attention synthetic gradient step changed learned position P, Q, K, V and all three dense layers; actual and estimated count = 16,420; serialize/restore retained attention and finite logits. Legacy synthetic V3 single-layer model restored to MLP (attention false).
+- Max attention profile D64/H512/context32/depth8 = 2,038,276 params (~7.8 MiB weights, ~23.3 MiB plus Adam). Max MLP profile same size = 3,039,748 and is blocked from browser training. >1m prompts heavy-training checkbox; >2.3m blocked.
+- Tiny synthetic attention run, 2 epochs, depth3/D16/H32/C8, 16,420 parameters: held-out byte loss 3.450→3.290. This is only a mechanics check, not language competence.
+- Not run: real corpus training, browser UI E2E, actual IndexedDB save/restore/export, real-device performance/RAM, API/CORS, external benchmark. No pretrained/downloaded or release trained weights.
