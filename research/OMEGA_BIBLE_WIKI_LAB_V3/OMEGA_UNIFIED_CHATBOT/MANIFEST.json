@@ -1,40 +1,60 @@
 {
-  "version": "V11",
-  "focus": "optional second trainable dense layer; configurable up to 673796 parameters; no downloads",
-  "html_sha256": "2e1b25ed56fbff78258647340dc61354f8cc0228897e42d61b695926a5bb1c3c",
-  "max_config": {
-    "vocabulary_symbols": 260,
-    "context_bytes": 32,
-    "embedding": 64,
-    "hidden_units": 256,
-    "tanh_layers": 2,
-    "trainable_parameters": 673796,
-    "weights_mib_float32": 2.57,
-    "weights_plus_adam_mib_approx": 7.71
+  "version": "V12",
+  "features": [
+    "ByteTaskLM: task-conditioned byte MLP with trainable corpus-category vectors",
+    "OMEGA-R: auditable deterministic reasoning/evidence ledger in chat",
+    "external APIs still opt-in",
+    "no weight/data downloads"
+  ],
+  "sha256_html": "0f77656b54566b4d66db3f2b2807516e21d3b2380536a4d3410688c807186a1e",
+  "model": {
+    "architecture": "Byte-level next-token MLP, one/two tanh layers + learned task embedding",
+    "task_modes": [
+      "free/chat",
+      "Bible style",
+      "fiction",
+      "short phrase"
+    ],
+    "max_parameters": 674820,
+    "weights_float32_mib": 2.57,
+    "weights_plus_adam_mib": 7.72,
+    "pretrained": false,
+    "trained_release_weights": false
+  },
+  "corpus": {
+    "verses": 31100,
+    "stories": 880,
+    "phrases": 64
   },
   "tests": {
     "js_syntax": "pass",
-    "corpus_decode": [
-      31100,
-      880,
-      64
-    ],
-    "synthetic_core_and_neural_checks": "pass; 12 core + model path tests",
-    "old_v2_restore": "pass synthetic fixture",
-    "large_param_estimator_matches": "pass",
-    "two_epoch_fixture_val_loss": [
-      5.563,
-      3.392
-    ],
-    "actual_corpus_training": "not run",
+    "dataset_decode": "pass",
+    "reasoner_assertions": "13/13",
+    "task_update_and_serialization": "pass",
+    "v2_migration": "pass synthetic fixture",
+    "synthetic_holdout_losses": {
+      "Bible": [
+        5.563,
+        2.925
+      ],
+      "fiction": [
+        5.569,
+        3.118
+      ],
+      "phrase": [
+        5.554,
+        2.958
+      ]
+    },
     "browser_e2e": "not run",
-    "downloaded_weights": false,
-    "trained_weights_in_package": false
+    "indexeddb_export": "not run",
+    "actual_corpus_training": "not run",
+    "live_api_cors": "not run"
   },
   "limits": [
-    "parameter count is not measured intelligence",
-    "byte next-token MLP is not an instruction-following LLM",
-    "random initialization has no pretrained knowledge",
-    "training fit/performance and browser storage not fully validated"
+    "task vector is corpus category/style condition, not general natural language instruction following",
+    "OMEGA-R is deterministic tool/evidence orchestration, not a neural reasoner",
+    "metrics do not prove reasoning or quality",
+    "no actual model weights downloaded or trained in release"
   ]
 }
